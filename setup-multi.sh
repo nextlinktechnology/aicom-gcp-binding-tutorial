@@ -329,7 +329,7 @@ done
 
 echo ""
 echo "本次步驟 [$ACTION] 結果：成功 ${#SUCCESSFUL_PROJECTS[@]}，失敗 ${#FAILED_PROJECTS[@]}。"
-
+echo "所有指定專案已完成本步驟，請複製以下專案 ID，並返回 AICOM 進行驗證:"
 echo ""
 echo "成功"
 if [ "${#SUCCESSFUL_PROJECTS[@]}" -gt 0 ]; then
