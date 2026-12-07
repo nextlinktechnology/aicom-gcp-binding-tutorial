@@ -329,12 +329,25 @@ done
 
 echo ""
 echo "本次步驟 [$ACTION] 結果：成功 ${#SUCCESSFUL_PROJECTS[@]}，失敗 ${#FAILED_PROJECTS[@]}。"
+
+echo ""
+echo "成功"
 if [ "${#SUCCESSFUL_PROJECTS[@]}" -gt 0 ]; then
-    printf '✅ %s\n' "${SUCCESSFUL_PROJECTS[@]}"
+    printf '%s\n' "${SUCCESSFUL_PROJECTS[@]}"
+else
+    echo "（無）"
 fi
+
+echo ""
+echo "失敗"
 if [ "${#FAILED_PROJECTS[@]}" -gt 0 ]; then
-    printf '❌ %s\n' "${FAILED_PROJECTS[@]}"
-    echo "請修正錯誤，對失敗的專案重新執行本步驟，全部成功後再繼續教學。" >&2
+    printf '%s\n' "${FAILED_PROJECTS[@]}"
+    echo ""
+    echo "請修正錯誤，對失敗的專案重新執行本步驟。" >&2
     exit 1
+else
+    echo "（無）"
 fi
+
+echo ""
 echo "🎉 所有指定專案已完成本步驟。"
