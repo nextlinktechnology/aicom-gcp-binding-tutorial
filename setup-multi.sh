@@ -271,7 +271,10 @@ if ! command -v gcloud >/dev/null 2>&1; then
 fi
 
 SERVICE_ACCOUNT="aicom-gcp-resource-viewer@mf-rd-ai-prd.iam.gserviceaccount.com"
-ROLE="roles/viewer"
+ROLES=(
+    "roles/viewer"
+    "roles/bigquery.resourceViewer"
+)
 
 # 每個分支只執行一個指令，直接將該指令的結果回傳給批次處理。
 configure_project() {
@@ -294,10 +297,18 @@ configure_project() {
                 --project="$project_id" --quiet
             ;;
         iam)
-            gcloud projects add-iam-policy-binding "$project_id" \
-                --member="serviceAccount:$SERVICE_ACCOUNT" \
-                --role="$ROLE" \
-                --condition=None --quiet
+            local role
+            for role in "${ROLES[@]}"; do
+                echo "正在授予 [$project_id]：$role"
+                if ! gcloud projects add-iam-policy-binding "$project_id" \
+                    --member="serviceAccount:$SERVICE_ACCOUNT" \
+                    --role="$role" \
+                    --condition=None --quiet; then
+                    echo "❌ [$project_id] 授予 $role 失敗。" >&2
+                    return 1
+                fi
+            done
+            return 0
             ;;
     esac
 }
